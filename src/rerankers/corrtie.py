@@ -17,6 +17,13 @@ class CorrTieReranker(BaseReranker):
         reranker_cfg = self.cfg.get("reranker", ConfigNode())
         self.alpha = coerce_to_float(reranker_cfg.get("alpha", 0.80), 0.80, "reranker.alpha")
         self.eps = coerce_to_float(reranker_cfg.get("eps", 1.0e-8), 1.0e-8, "reranker.eps")
+        self.delta = coerce_to_float(
+            reranker_cfg.get("delta", 0.05),
+            0.05,
+            "reranker.delta",
+        )
+        if self.delta < 0.0:
+            raise ValueError("reranker.delta must be >= 0.0")
         self.boundary_margin = coerce_to_int(
             reranker_cfg.get("boundary_margin", -1),
             -1,
@@ -50,7 +57,7 @@ class CorrTieReranker(BaseReranker):
     def _auto_boundary_margin(self, budget: int) -> int:
         if self.boundary_margin >= 0:
             return int(self.boundary_margin)
-        return max(1, int(0.5 * max(1, budget)))
+        return max(1, int(self.delta * max(1, budget)))
 
     def _local_corr_scores(
         self,
@@ -205,7 +212,8 @@ class CorrTieReranker(BaseReranker):
             f"budget={budget} "
             f"boundary=[{left}:{right}] "
             f"expand_ratio={self.expand_ratio:.2f} "
-            f"alpha={self.alpha:.2f}"
+            f"alpha={self.alpha:.2f} "
+            f"delta={self.delta:.3f}"
         )
         return selected
 

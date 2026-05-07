@@ -34,6 +34,7 @@ reranker:
   name: "corrtie"
   expand_ratio: 1.5
   alpha: 0.80
+  delta: 0.05
 
 data:
   dataset_name: "DTD"
