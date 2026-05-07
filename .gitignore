@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+/datasets/
+/.datasets/
+*.zip
+
+.codex
+paper.*
+kaggle_upload
+
+/models
+/checkpoints
+outputs
+full_logs
